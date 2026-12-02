@@ -6,7 +6,6 @@ This repository contains the OpenCode configuration and the essential shell comm
 
 - Linux or MacOS with a terminal
 - Windows: WSL (Windows Subsystem for Linux) is recommended — for a native-Windows setup without any command line, see [Setup (Windows)](#setup-windows)
-- Git (to clone this repository, not needed for the native-Windows setup)
 - An API key for the Sauron/LiteLLM service (the service is accessible from anywhere, so this is all you need)
 
 ## Setup
@@ -29,12 +28,9 @@ This repository contains the OpenCode configuration and the essential shell comm
 
    Replace `YOUR_API_KEY` with your key. MacOS uses `zsh` by default, so the key goes into `~/.zshrc` there. The OpenCode configuration reads the key from the environment variable `SAURON_LITELLM_KEY`. Make sure to set the variable before installing and starting OpenCode.
 
-2. Clone this repository and change into the directory:
+2. Get the workshop files:
 
-   ```bash
-   git clone https://github.com/dbreu/AGMF-Agentic-Coding-Workshop.git
-   cd AGMF-Agentic-Coding-Workshop
-   ```
+   Open <https://github.com/dbreu/AGMF-Agentic-Coding-Workshop> in a browser, click the **Code** button on the right and choose **Download ZIP**. Extract the ZIP file and open the extracted folder — that is your project folder.
 
 3. Create the OpenCode configuration directory and copy the provided configuration into it:
 
