@@ -47,19 +47,13 @@ This repository contains the OpenCode configuration and the essential shell comm
 
 4. Install OpenCode:
 
-   Download OpenCode from the [official website](https://opencode.ai/docs) — the *CLI* section lists a standalone binary for every platform with the matching download and install instructions.
+   Download OpenCode from the [official website](https://opencode.ai/docs) — the *Desktop* section lists a build for every platform with the matching download and install instructions.
 
-   Once OpenCode is running, you can also configure it from within the terminal interface — the official [TUI guide](https://opencode.ai/docs/cli/tui) explains the interface and its commands.
+5. Start OpenCode and open the project folder:
 
-5. Start OpenCode **from inside the project folder** (i.e. make sure `pwd` shows the `AGMF-Agentic-Coding-Workshop` directory first):
+   Open the OpenCode app (on Linux: `opencode-desktop`, on macOS: `opencode`) and under **Projekt** choose the `AGMF-Agentic-Coding-Workshop` folder — then it works directly on the files of this project.
 
-   ```bash
-   opencode
-   ```
-
-   Starting it there means OpenCode works directly on the files of this project.
-
-   Note: the screenshot below is from the OpenCode app itself — on Linux it is installed as `opencode-desktop`, on macOS as `opencode` (you open it from the start menu/taskbar, not from the command line). The `opencode` command in the terminal opens a similar interface. The home screen should now look like this:
+   The home screen should now look like this:
 
    ![The OpenCode home screen. The red boxes mark the selected model and the current folder.](Opencode.svg)
 
@@ -90,20 +84,6 @@ WSL (Windows Subsystem for Linux) is still the recommended way to run OpenCode o
 5. Start OpenCode and open the project folder:
 
    Start OpenCode from the start menu and open the `AGMF-Agentic-Coding-Workshop` folder in it — then it works directly on the files of this project. The home screen should look like the one from the Linux/MacOS setup above — check the selected model (red box on the left) and the current folder (red box on the right). If the model is missing, check the configuration from step 2 (`%USERPROFILE%\.config\opencode\opencode.json`) and the key from step 3.
-
-## Getting around in the terminal
-
-OpenCode runs in the folder where you start it, so it helps to know a few basic commands for moving between folders:
-
-| Command | What it does |
-| ------- | ------------ |
-| `pwd` | Show the folder you are currently in |
-| `ls` | List the files and folders of the current folder |
-| `cd <folder>` | Change into a folder, e.g. `cd AGMF-Agentic-Coding-Workshop` |
-| `cd ..` | Go up one folder |
-| `cd ~` | Go back to your home folder |
-
-**Tip (Linux/MacOS):** most file managers can open a terminal directly in a folder. Right-click (MacOS: `Control` + click) on an empty area inside the folder and choose **"Open Terminal Here"** (Linux, e.g. GNOME Files/Dolphin) or **"New Terminal at Folder"** (MacOS, under *Services*). You then land exactly in that folder and can start `opencode` there without typing `cd` first.
 
 ## Files
 
