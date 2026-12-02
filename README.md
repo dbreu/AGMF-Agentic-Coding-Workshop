@@ -35,6 +35,14 @@ This repository contains the OpenCode configuration and the essential shell comm
    curl -fsSL https://opencode.ai/v2/install | bash
    ```
 
+   **Alternative:** instead of the curl one-liner, you can also download OpenCode directly from the [official website](https://opencode.ai/docs) — the *CLI* section lists a standalone binary for every platform.
+
+   Once OpenCode is running, you can also set the configuration right there in the terminal interface, e.g. use `/models` to pick the model. The official [TUI guide](https://opencode.ai/docs/cli/tui) explains how the interface and its commands work.
+
+   ![The OpenCode home screen. The red boxes mark the selected model and the current folder.](Opencode.svg)
+
+   **Important:** make sure the **correct model** is selected (red box on the left in the screenshot) and that the **current folder** (red box on the right) is this project. The workshop model is `Qwen 3.8 27B` via the Sauron provider.
+
 3. Clone this repository and change into the directory:
 
    ```bash
@@ -75,6 +83,7 @@ OpenCode runs in the folder where you start it, so it helps to know a few basic 
 
 - `opencode.json` – OpenCode configuration for the Sauron provider and the workshop model.
 - `commands.sh` – a short collection of the basic setup commands.
+- `Opencode.svg` – screenshot of the OpenCode home screen; the red boxes mark the selected model and the current folder.
 
 ## Notes
 
