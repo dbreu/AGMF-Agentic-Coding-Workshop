@@ -47,7 +47,7 @@ This repository contains the OpenCode configuration and the essential shell comm
 
 5. Start OpenCode and open your folder:
 
-   Open the OpenCode app (on Linux: `opencode-desktop`, on macOS: `opencode`) and under **Projekt** choose the folder you want the agent to work in — then it works directly on the files of that folder. The `AGMF-Agentic-Coding-Workshop` folder shown in the screenshot is just an example.
+   Open the OpenCode app from the start menu (it is simply called **OpenCode** there, on both Linux and macOS) and under **Projekt** choose the folder you want the agent to work in — then it works directly on the files of that folder. The `AGMF-Agentic-Coding-Workshop` folder shown in the screenshot is just an example.
 
    The home screen should now look like this:
 
@@ -79,7 +79,13 @@ WSL (Windows Subsystem for Linux) is still the recommended way to run OpenCode o
 
 5. Start OpenCode and open the project folder:
 
-   Start OpenCode from the start menu and under **Projekt** choose the folder you want the agent to work in (the `AGMF-Agentic-Coding-Workshop` folder in the screenshot is just an example) — then it works directly on the files of that folder. The home screen should look like the one from the Linux/MacOS setup above — check the selected model (red box on the left) and the current folder (red box on the right). If the model is missing, check the configuration from step 2 (`%USERPROFILE%\.config\opencode\opencode.json`) and the key from step 3.
+   Start OpenCode from the start menu and under **Projekt** choose the folder you want the agent to work in (the `AGMF-Agentic-Coding-Workshop` folder in the screenshot is just an example) — then it works directly on the files of that folder.
+
+   The home screen should now look like this:
+
+   ![The OpenCode home screen. The red boxes mark the selected model and the current folder.](Opencode.svg)
+
+   **Important:** make sure the **selected model** (red box on the left) is the workshop model `Qwen 3.8 27B` via the Sauron provider, and that the **current folder** (red box on the right) is the folder you want the agent to work in. If the model is missing, check that the configuration from step 2 (`%USERPROFILE%\.config\opencode\opencode.json`) exists and that the key from step 3 is set.
 
 ## Files
 
