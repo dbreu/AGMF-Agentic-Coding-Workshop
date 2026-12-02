@@ -45,6 +45,8 @@ This repository contains the OpenCode configuration and the essential shell comm
 
    We save the configuration before installing OpenCode in the next step, because the Sauron provider (and the workshop model) only shows up once this configuration is in place.
 
+   **Windows (native):** without WSL the folder is located at `%USERPROFILE%\.config\opencode` (e.g. `C:\Users\<name>\.config\opencode`) — OpenCode does not use `%APPDATA%` there. Inside WSL the Linux path from above applies unchanged.
+
 4. Install OpenCode:
 
    ```bash
