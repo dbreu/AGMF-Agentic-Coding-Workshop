@@ -47,13 +47,16 @@ This repository contains the OpenCode configuration and the essential shell comm
 
 5. Start OpenCode and open your folder:
 
-   Open the OpenCode app from the start menu (it is simply called **OpenCode** there, on both Linux and macOS) and under **Projekt** choose the folder you want the agent to work in — then it works directly on the files of that folder. The `AGMF-Agentic-Coding-Workshop` folder shown in the screenshot is just an example.
+   You can either start OpenCode directly from the terminal with the command `opencode`, or open the desktop app.
+
+   - **Terminal:** first navigate to the folder you want the agent to work in (e.g. `cd AGMF-Agentic-Coding-Workshop`), and then type `opencode` — so that OpenCode runs in that folder and works directly on the files of that folder.
+   - **Desktop app (not available in WSL):** open the OpenCode app from the start menu (it is simply called **OpenCode** there) and under **Projekt** choose the folder you want the agent to work in — then it works directly on the files of that folder. The `AGMF-Agentic-Coding-Workshop` folder shown in the screenshot is just an example.
 
    The home screen should now look like this:
 
    ![The OpenCode home screen. The red boxes mark the selected model and the current folder.](Opencode.svg)
 
-   **Important:** make sure the **selected model** (red box on the left) is the workshop model `Qwen 3.8 27B` via the Sauron provider, and that the **current folder** (red box on the right) is the folder you want the agent to work in. If the model is missing, check that the configuration from step 3 (`~/.config/opencode/opencode.json`) exists and that the API key from step 1 is set.
+   **Important:** the **selected model** (red box on the left) must show the workshop model `Qwen 3.8 27B` with **Sauron** as the provider — if the provider is anything else, OpenCode will send your requests to the wrong LLM service. Also make sure the **current folder** (red box on the right) is the folder you want the agent to work in. If the model is missing, check that the configuration from step 3 (`~/.config/opencode/opencode.json`) exists and that the API key from step 1 is set.
 
 ## Setup (Windows)
 
@@ -85,7 +88,7 @@ WSL (Windows Subsystem for Linux) is still the recommended way to run OpenCode o
 
    ![The OpenCode home screen. The red boxes mark the selected model and the current folder.](Opencode.svg)
 
-   **Important:** make sure the **selected model** (red box on the left) is the workshop model `Qwen 3.8 27B` via the Sauron provider, and that the **current folder** (red box on the right) is the folder you want the agent to work in. If the model is missing, check that the configuration from step 2 (`%USERPROFILE%\.config\opencode\opencode.json`) exists and that the key from step 3 is set.
+   **Important:** the **selected model** (red box on the left) must show the workshop model `Qwen 3.8 27B` with **Sauron** as the provider — if the provider is anything else, OpenCode will send your requests to the wrong LLM service. Also make sure the **current folder** (red box on the right) is the folder you want the agent to work in. If the model is missing, check that the configuration from step 2 (`%USERPROFILE%\.config\opencode\opencode.json`) exists and that the key from step 3 is set.
 
 ## Files
 
