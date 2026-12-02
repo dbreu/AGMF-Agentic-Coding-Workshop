@@ -29,7 +29,23 @@ This repository contains the OpenCode configuration and the essential shell comm
 
    Replace `YOUR_API_KEY` with your key. MacOS uses `zsh` by default, so the key goes into `~/.zshrc` there. The OpenCode configuration reads the key from the environment variable `SAURON_LITELLM_KEY`. Make sure to set the variable before installing and starting OpenCode.
 
-2. Install OpenCode:
+2. Clone this repository and change into the directory:
+
+   ```bash
+   git clone https://github.com/dbreu/AGMF-Agentic-Coding-Workshop.git
+   cd AGMF-Agentic-Coding-Workshop
+   ```
+
+3. Create the OpenCode configuration directory and copy the provided configuration into it:
+
+   ```bash
+   mkdir -p ~/.config/opencode
+   cp opencode.json ~/.config/opencode/opencode.json
+   ```
+
+   We save the configuration before installing OpenCode in the next step, because the Sauron provider (and the workshop model) only shows up once this configuration is in place.
+
+4. Install OpenCode:
 
    ```bash
    curl -fsSL https://opencode.ai/v2/install | bash
@@ -37,25 +53,7 @@ This repository contains the OpenCode configuration and the essential shell comm
 
    **Alternative:** instead of the curl one-liner, you can also download OpenCode directly from the [official website](https://opencode.ai/docs) — the *CLI* section lists a standalone binary for every platform.
 
-   Once OpenCode is running, you can also set the configuration right there in the terminal interface, e.g. use `/models` to pick the model. The official [TUI guide](https://opencode.ai/docs/cli/tui) explains how the interface and its commands work.
-
-   ![The OpenCode home screen. The red boxes mark the selected model and the current folder.](Opencode.svg)
-
-   **Important:** make sure the **correct model** is selected (red box on the left in the screenshot) and that the **current folder** (red box on the right) is this project. The workshop model is `Qwen 3.8 27B` via the Sauron provider.
-
-3. Clone this repository and change into the directory:
-
-   ```bash
-   git clone https://github.com/dbreu/AGMF-Agentic-Coding-Workshop.git
-   cd AGMF-Agentic-Coding-Workshop
-   ```
-
-4. Create the OpenCode configuration directory and copy the provided configuration into it:
-
-   ```bash
-   mkdir -p ~/.config/opencode
-   cp opencode.json ~/.config/opencode/opencode.json
-   ```
+   Once OpenCode is running, you can also configure it from within the terminal interface — the official [TUI guide](https://opencode.ai/docs/cli/tui) explains the interface and its commands.
 
 5. Start OpenCode **from inside the project folder** (i.e. make sure `pwd` shows the `AGMF-Agentic-Coding-Workshop` directory first):
 
@@ -63,7 +61,13 @@ This repository contains the OpenCode configuration and the essential shell comm
    opencode
    ```
 
-    Starting it there means OpenCode works directly on the files of this project.
+   Starting it there means OpenCode works directly on the files of this project.
+
+   The home screen should now look like this:
+
+   ![The OpenCode home screen. The red boxes mark the selected model and the current folder.](Opencode.svg)
+
+   **Important:** make sure the **selected model** (red box on the left) is the workshop model `Qwen 3.8 27B` via the Sauron provider, and that the **current folder** (red box on the right) is this project. If the model is missing, check that the configuration from step 3 (`~/.config/opencode/opencode.json`) exists and that the API key from step 1 is set.
 
 ## Getting around in the terminal
 
