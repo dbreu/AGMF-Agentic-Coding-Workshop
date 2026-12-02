@@ -6,6 +6,7 @@ This repository contains the OpenCode configuration and the essential shell comm
 
 - Linux or MacOS with a terminal
 - 💩 Windows: use WSL (Windows Subsystem for Linux)
+- Git (to clone this repository)
 - An API key for the Sauron/LiteLLM service (the service is accessible from anywhere, so this is all you need)
 
 ## Setup
@@ -48,11 +49,27 @@ This repository contains the OpenCode configuration and the essential shell comm
    cp opencode.json ~/.config/opencode/opencode.json
    ```
 
-5. Start OpenCode:
+5. Start OpenCode **from inside the project folder** (i.e. make sure `pwd` shows the `AGMF-Agentic-Coding-Workshop` directory first):
 
    ```bash
    opencode
    ```
+
+    Starting it there means OpenCode works directly on the files of this project.
+
+## Getting around in the terminal
+
+OpenCode runs in the folder where you start it, so it helps to know a few basic commands for moving between folders:
+
+| Command | What it does |
+| ------- | ------------ |
+| `pwd` | Show the folder you are currently in |
+| `ls` | List the files and folders of the current folder |
+| `cd <folder>` | Change into a folder, e.g. `cd AGMF-Agentic-Coding-Workshop` |
+| `cd ..` | Go up one folder |
+| `cd ~` | Go back to your home folder |
+
+**Tip (Linux/MacOS):** most file managers can open a terminal directly in a folder. Right-click (MacOS: `Control` + click) on an empty area inside the folder and choose **"Open Terminal Here"** (Linux, e.g. GNOME Files/Dolphin) or **"New Terminal at Folder"** (MacOS, under *Services*). You then land exactly in that folder and can start `opencode` there without typing `cd` first.
 
 ## Files
 
