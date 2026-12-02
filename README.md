@@ -47,11 +47,7 @@ This repository contains the OpenCode configuration and the essential shell comm
 
 4. Install OpenCode:
 
-   ```bash
-   curl -fsSL https://opencode.ai/v2/install | bash
-   ```
-
-   **Alternative:** instead of the curl one-liner, you can also download OpenCode directly from the [official website](https://opencode.ai/docs) — the *CLI* section lists a standalone binary for every platform.
+   Download OpenCode from the [official website](https://opencode.ai/docs) — the *CLI* section lists a standalone binary for every platform with the matching download and install instructions.
 
    Once OpenCode is running, you can also configure it from within the terminal interface — the official [TUI guide](https://opencode.ai/docs/cli/tui) explains the interface and its commands.
 
