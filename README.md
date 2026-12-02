@@ -5,7 +5,7 @@ This repository contains the OpenCode configuration and the essential shell comm
 ## Prerequisites
 
 - Linux or MacOS with a terminal
-- 💩 Windows: use WSL (Windows Subsystem for Linux)
+- Windows: WSL (Windows Subsystem for Linux) is recommended — for a native-Windows setup, see [Setup (Windows)](#setup-windows)
 - Git (to clone this repository)
 - An API key for the Sauron/LiteLLM service (the service is accessible from anywhere, so this is all you need)
 
@@ -45,8 +45,6 @@ This repository contains the OpenCode configuration and the essential shell comm
 
    We save the configuration before installing OpenCode in the next step, because the Sauron provider (and the workshop model) only shows up once this configuration is in place.
 
-   **Windows (native):** without WSL the folder is located at `%USERPROFILE%\.config\opencode` (e.g. `C:\Users\<name>\.config\opencode`) — OpenCode does not use `%APPDATA%` there. Inside WSL the Linux path from above applies unchanged.
-
 4. Install OpenCode:
 
    ```bash
@@ -71,9 +69,50 @@ This repository contains the OpenCode configuration and the essential shell comm
 
    **Important:** make sure the **selected model** (red box on the left) is the workshop model `Qwen 3.8 27B` via the Sauron provider, and that the **current folder** (red box on the right) is this project. If the model is missing, check that the configuration from step 3 (`~/.config/opencode/opencode.json`) exists and that the API key from step 1 is set.
 
+## Setup (Windows)
+
+WSL (Windows Subsystem for Linux) is still the recommended way to run OpenCode on Windows — inside WSL, the Linux setup above works without any changes. If you want to run OpenCode natively on Windows instead (PowerShell), follow these steps:
+
+1. Clone this repository and change into the directory:
+
+   ```powershell
+   git clone https://github.com/dbreu/AGMF-Agentic-Coding-Workshop.git
+   cd AGMF-Agentic-Coding-Workshop
+   ```
+
+2. Create the OpenCode configuration directory and copy the provided configuration into it:
+
+   ```powershell
+   mkdir $env:USERPROFILE\.config -Force
+   mkdir $env:USERPROFILE\.config\opencode -Force
+   copy opencode.json $env:USERPROFILE\.config\opencode\opencode.json
+   ```
+
+   We save the configuration before installing OpenCode in the next step, because the Sauron provider (and the workshop model) only shows up once this configuration is in place. Note that OpenCode does not use `%APPDATA%` here — the config folder is `.config` under your user profile.
+
+3. Add your personal API key directly into the copied configuration (simpler than a Windows environment variable):
+
+   ```powershell
+   notepad $env:USERPROFILE\.config\opencode\opencode.json
+   ```
+
+   Replace `{env:SAURON_LITELLM_KEY}` with your key, so the line reads `"apiKey": "YOUR_API_KEY"`. This works because `apiKey` is a plain string field — the `{env:...}` syntax is only there to reference an environment variable (see [Config → Variables](https://opencode.ai/docs/config#variables)). Save the file and close Notepad.
+
+4. Install OpenCode:
+
+   The curl one-liner from the Linux setup is not for native Windows. Download the Windows binary for your architecture from the [official website](https://opencode.ai/docs) (*CLI* section: `opencode-windows-x64.zip`, or `opencode-windows-arm64.zip` for ARM machines), unzip it, and place `opencode.exe` in a folder that is on your `PATH` (for example `C:\Program Files\opencode`). Open a new terminal afterwards so the command is found.
+
+5. Start OpenCode **from inside the project folder** (i.e. make sure `pwd` shows the `AGMF-Agentic-Coding-Workshop` directory first):
+
+   ```powershell
+   opencode
+   ```
+
+   Starting it there means OpenCode works directly on the files of this project. The home screen should look like the one from the Linux/MacOS setup above — check the selected model (red box on the left) and the current folder (red box on the right). If the model is missing, check the configuration from step 2 (`%USERPROFILE%\.config\opencode\opencode.json`) and the key from step 3.
+
 ## Getting around in the terminal
 
-OpenCode runs in the folder where you start it, so it helps to know a few basic commands for moving between folders:
+OpenCode runs in the folder where you start it, so it helps to know a few basic commands for moving between folders (they also work in PowerShell):
 
 | Command | What it does |
 | ------- | ------------ |
@@ -93,6 +132,6 @@ OpenCode runs in the folder where you start it, so it helps to know a few basic 
 
 ## Notes
 
-- The key is persisted in `~/.bashrc` or `~/.zshrc`, so it is also available in new terminals. If your key changes, adjust the corresponding line in the file.
-- Keep your API key confidential. Do not put it into `opencode.json` and do not commit it to the repository.
-- If you want to adjust the configuration, edit `opencode.json` in the repository and copy it to `~/.config/opencode/opencode.json` again.
+- The key is persisted in `~/.bashrc` or `~/.zshrc` (Linux/MacOS) or directly in the copied configuration file (native Windows), so it is also available in new terminals. If your key changes, adjust the corresponding line or the file.
+- Keep your API key confidential. Never commit your key to the repository — the `opencode.json` in the repository only contains the `{env:SAURON_LITELLM_KEY}` placeholder; your key belongs in the local copy (`~/.config/opencode/opencode.json` or `%USERPROFILE%\.config\opencode\opencode.json`).
+- If you want to adjust the configuration, edit `opencode.json` in the repository and copy it to `~/.config/opencode/opencode.json` again (on native Windows: `%USERPROFILE%\.config\opencode\opencode.json`).
