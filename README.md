@@ -63,7 +63,7 @@ This repository contains the OpenCode configuration and the essential shell comm
 
    Starting it there means OpenCode works directly on the files of this project.
 
-   Note that starting `opencode` opens a full-screen graphical interface (terminal UI) — not a plain command line. The home screen should now look like this:
+   Note: the screenshot below is from the OpenCode app itself — on Linux it is installed as `opencode-desktop`, on macOS as `opencode` (you open it from the start menu/taskbar, not from the command line). The `opencode` command in the terminal opens a similar interface. The home screen should now look like this:
 
    ![The OpenCode home screen. The red boxes mark the selected model and the current folder.](Opencode.svg)
 
